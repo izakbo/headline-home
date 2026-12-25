@@ -87,7 +87,7 @@ screensaver: 30
 | Option | What it does |
 |---|---|
 | `language` | `en` or `fr`. Without it, the language of your profile |
-| `pictures` | A picture for each room (area id). `on` and `off` are the same view with and without light, and the card fades from one to the other. One picture alone is dimmed when the light is off. A camera works too. Without this option, the pictures you gave your areas in Home Assistant |
+| `pictures` | A picture for each room (area id). `on` and `off` are the same view with and without light, and the card fades from one to the other. One picture alone is dimmed when the light is off. A room without a lamp always shows its bright picture; list its switch in `extra_lights` if that is its lamp. A camera works too. Without this option, the pictures you gave your areas in Home Assistant |
 | `background` | One picture behind every page, for example `/local/photo.jpg`. `false` for none. Without it, the picture of a room where a light is on, or a sky that follows the sun |
 | `backgrounds` | A picture for each page: `home`, `lights`, `rooms`, `media`, `house` |
 | `pages` | Which pages, in which order: `home`, `lights`, `rooms`, `media`, `house` |
