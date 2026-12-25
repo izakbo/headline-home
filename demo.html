@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Headline Home, demo</title><body style="margin:0;background:#10151f">
+<!-- Demo with an invented house: open this file in a browser.
+     Add #lights, #rooms, #media or #house for another page, #room for an open room. Add ?fr for French, ?day or ?dusk for another sky, ?plain for rooms without pictures, ?at=19:42 for another hour.
+     Icons: Material Design Icons (Apache 2.0) loaded from jsDelivr; inside Home Assistant they are built in. -->
+<script>
+/* ?at=19:42 shows the page as it looks at that hour */
+const at = /at=(\d+):(\d+)/.exec(location.search);
+if (at) { const D = Date, n = new D(), off = new D(n.getFullYear(), n.getMonth(), n.getDate(), +at[1], +at[2]) - n; window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }
+</script>
+<script src="tests/house.js"></script>
+<script src="headline-home.js"></script>
+<script>
+const q = location.search, house = makeHouse({ language: /fr/.test(q) ? 'fr' : 'en', elevation: /day/.test(q) ? 32 : /dusk|dawn/.test(q) ? 1 : -14, rising: /dawn/.test(q), meterless: /meterless/.test(q) });
+const card = document.createElement('headline-home'), pic = n => ({ on: 'docs/rooms/' + n + '-on.jpg', off: 'docs/rooms/' + n + '-off.jpg' });
+card.setConfig({
+  rooms: ['living_room', 'kitchen', 'bedroom', 'office', 'bathroom', 'kids_room', 'hallway', 'garden', 'garage'], individual_only: ['light.garden_path'], cameras: ['camera.front', 'camera.garden'], scenes: ['scene.movie', 'scene.dinner', 'scene.away'], return_home: 0,
+  pictures: /plain/.test(q) ? undefined : { living_room: pic('living-room'), kitchen: pic('kitchen'), bedroom: pic('bedroom'), office: pic('office'), bathroom: pic('bathroom'), garden: 'camera.garden' },
+  favorites: /fav/.test(q) ? [0, 1, 2, 3, 4, 5].map(k => ({ name: ['Slow morning', 'Harbour radio', 'Sunday cooking', 'Reading', 'Rain on the roof', 'Late train'][k], picture: sleeve(k), source: 'Slow morning' })) : undefined
+});
+house.listeners.push(h => { card.hass = h; }); document.body.appendChild(card); card.hass = house.hass;
+const go = () => { const p = location.hash.slice(1); if (p === 'room') { card.go('rooms'); card.open({ k: 'room', id: 'living_room' }); } else if (p) card.go(p); }; addEventListener('hashchange', go); go();
+</script></body></html>
